@@ -27,11 +27,11 @@ MODULES = (
     ),
     (
         "XWebAds",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/QuantumultX/rewrite/XWebAds.snippet",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partX/XWebAds.snippet",
     ),
     (
         "weibo",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/QuantumultX/rewrite/weibo.snippet",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partW/WeiBo.snippet",
     ),
 )
 
