@@ -113,3 +113,7 @@ https://raw.githubusercontent.com/xxhhlk/ad-domain-rules/main/shadowrocket/weibo
 在 Shadowrocket 里：**Modules → Add Module →（粘贴上述 raw 链接或导入文件）**，
 随后在你的配置中启用。该工作流会在每周、其自身工作流/转换脚本变更时刷新，也可
 在 Actions 标签页手动触发。
+
+## 许可证
+
+仅 `scripts/` 和 `.github/workflows/` 中属于 xxhhlk 且有权重新授权的原创代码采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。第三方源规则、自动生成或合并的规则文件（包括 `ad-domain-set.txt`、`ad-ip-ruleset.txt`、`shadowrocket/`）及范围外材料不适用该协议，仍遵循原有适用条款及声明。

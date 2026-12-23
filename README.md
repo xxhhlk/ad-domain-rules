@@ -123,3 +123,7 @@ https://raw.githubusercontent.com/xxhhlk/ad-domain-rules/main/shadowrocket/weibo
 In Shadowrocket: **Modules → Add Module → (paste the raw URL or import the
 file)**, then enable it in your config. The workflow refreshes them weekly, on
 changes to its own workflow/converter files, or manually from the Actions tab.
+
+## License
+
+Only original code in `scripts/` and `.github/workflows/` that xxhhlk has the right to license is covered by [MITNC-1.0](LICENSE). Third-party source rules, generated or merged rule files (`ad-domain-set.txt`, `ad-ip-ruleset.txt`, and `shadowrocket/`) and other material outside that scope are not covered. Their original applicable terms and notices remain in effect.
