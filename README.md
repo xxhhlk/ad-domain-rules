@@ -1,5 +1,9 @@
 # ad-domain-rules
 
+<!-- no-claude-badge:start -->
+[![Anthropic Claude: Opted Out](https://img.shields.io/badge/Anthropic_Claude-Opted_Out-dc2626.svg)](./CLAUDE.md)
+<!-- no-claude-badge:end -->
+
 A merged **Surge `DOMAIN-SET`** blocklist plus an **IP `RULE-SET`** blocklist,
 automatically built from a set of AdGuard Home / anti-PCDN / anti-HTTPDNS rule
 sources.
