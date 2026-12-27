@@ -148,7 +148,9 @@ def update_modules(base_url: str) -> None:
                 # The upstream snippet bundles rules we do not want; drop
                 # lines and hostname entries targeting these domains.
                 content = _strip_domains(content, ("ithome.com", "dfcfw.com"))
-            if name == "weibo":
+            # The weibo rules are duplicated in the bundled rewrite module, so
+            # both generated modules must use the same local handler.
+            if name in ("weibo", "rewrite"):
                 content = _use_local_weibo_groups_script(content)
             validate_module(name, content)
             temporary_output = temp_root / f"{name}.sgmodule"
