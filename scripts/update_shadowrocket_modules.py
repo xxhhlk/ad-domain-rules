@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the local Script-Hub service to build Shadowrocket modules.
+"""Run the local Script-Hub service to build the module set.
 
 The GitHub Actions workflow checks out Script-Hub's source and starts its
 ``service.js`` locally.  This script calls the source-backed rewrite parser;
@@ -33,6 +33,14 @@ MODULES = (
         "weibo",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partW/WeiBo.snippet",
     ),
+)
+
+WEIBO_UPSTREAM_ADS_SCRIPT = (
+    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js"
+)
+WEIBO_GROUPS_SCRIPT = (
+    "https://raw.githubusercontent.com/xxhhlk/ad-domain-rules/main/"
+    "shadowrocket/scripts/weibo_allgroups.js"
 )
 
 MODULE_HEADER_RE = re.compile(r"^#!name=\S", re.IGNORECASE | re.MULTILINE)
@@ -69,9 +77,9 @@ def validate_module(name: str, content: str) -> None:
     if "<html" in content[:1000].lower():
         raise RuntimeError(f"Script-Hub returned an HTML page for {name}")
     if not MODULE_HEADER_RE.search(content):
-        raise RuntimeError(f"Script-Hub output for {name} has no Shadowrocket module header")
+        raise RuntimeError(f"Script-Hub output for {name} has no module header")
     if not MODULE_SECTION_RE.search(content):
-        raise RuntimeError(f"Script-Hub output for {name} has no Shadowrocket module section")
+        raise RuntimeError(f"Script-Hub output for {name} has no module section")
 
 
 def _strip_domains(content: str, domains: tuple[str, ...]) -> str:
@@ -107,6 +115,25 @@ def _strip_domains(content: str, domains: tuple[str, ...]) -> str:
     return "\n".join(out)
 
 
+def _use_local_weibo_groups_script(content: str) -> str:
+    """Point the home-group tab rule at our own copy of the handler.
+
+    Upstream ``weibo_ads.js`` deletes the first home group tab ("全部关注") while
+    handling ``/groups/allgroups/v2``; the copy in ``shadowrocket/scripts`` keeps
+    only its promo-tab cleanup.  Other ``weibo_ads.js`` rules stay upstream.
+    """
+    lines = content.splitlines()
+    for index, line in enumerate(lines):
+        # The module keeps the regex-escaped form, so match on the path name
+        # rather than on "/groups/allgroups/v2".
+        if "allgroups" in line and WEIBO_UPSTREAM_ADS_SCRIPT in line:
+            lines[index] = line.replace(WEIBO_UPSTREAM_ADS_SCRIPT, WEIBO_GROUPS_SCRIPT)
+    patched = "\n".join(lines)
+    if content.endswith("\n"):
+        patched += "\n"
+    return patched
+
+
 def update_modules(base_url: str) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     pending: list[tuple[Path, Path]] = []
@@ -121,6 +148,8 @@ def update_modules(base_url: str) -> None:
                 # The upstream snippet bundles rules we do not want; drop
                 # lines and hostname entries targeting these domains.
                 content = _strip_domains(content, ("ithome.com", "dfcfw.com"))
+            if name == "weibo":
+                content = _use_local_weibo_groups_script(content)
             validate_module(name, content)
             temporary_output = temp_root / f"{name}.sgmodule"
             temporary_output.write_text(content, encoding="utf-8", newline="\n")
